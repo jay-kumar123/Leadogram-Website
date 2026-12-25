@@ -38,9 +38,14 @@ export function Navbar({ onOpenWaitlist }: NavbarProps) {
               key={item.href}
               href={item.href}
               onClick={() => setMenuOpen(false)}
-              className="transition-colors hover:text-brand-purple"
+              className="group relative inline-flex h-[1.4em] overflow-hidden leading-[1.4em]"
             >
-              {item.label}
+              <span className="flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1/2 group-focus-visible:-translate-y-1/2 motion-reduce:transition-none motion-reduce:transform-none">
+                <span className="block h-[1.4em] text-muted">{item.label}</span>
+                <span aria-hidden="true" className="block h-[1.4em] text-[#7E1BF1]">
+                  {item.label}
+                </span>
+              </span>
             </a>
           ))}
         </div>
