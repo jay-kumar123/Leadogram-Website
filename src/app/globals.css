@@ -1,29 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --color-purple: #7E1BF1;
-  --color-purple-hover: #6C12DA;
-  --color-purple-soft: #F3EAFF;
-  --color-pink: #E12968;
-  --color-orange: #FA8E1A;
-  --color-blue: #333DF0;
-  --color-violet: #251F44;
-  --color-base: #F8F8FB;
-  --color-surface: #FFFFFF;
-  --color-subtle: #F4F3F8;
-  --color-border: #E7E4EC;
-  --color-divider: #EEEAF2;
-  --color-ink: #17151F;
-  --color-secondary: #686474;
-  --color-muted: #9691A3;
-  --color-success: #168A4A;
-  --color-success-bg: #EAF7EF;
-  --color-warning: #A86600;
-  --color-warning-bg: #FFF5DF;
-  --color-error: #C43B43;
-  --color-error-bg: #FDEDEE;
-  --color-info-bg: #EEF1FF;
+  --color-brand-purple: #7C1FF8;
+  --color-brand-purple-hover: #6914DC;
+  --color-brand-magenta: #FF00C8;
+  --color-brand-orange: #FF7A2F;
+  --color-brand-coral: #FF8E5E;
+  --color-brand-yellow: #FFD233;
+  --color-brand-yellow-soft: #FFF6C2;
+  --color-brand-lavender: #F1E8FF;
+  --color-pill-blue: #CFE9FA;
+  --color-pill-pink: #F6B8CF;
+  --color-sticker-green: #8FE055;
+  --color-sticker-blue: #6BA3FF;
+  --color-ink: #111114;
+  --color-muted: #5A6270;
+  --color-card-border: #EAEAF0;
+  --color-grid-line: #F1F0F5;
   --font-sans: var(--font-poppins), Poppins, Arial, sans-serif;
+  --font-marker: var(--font-marker), "Gochi Hand", cursive;
 }
 
 @layer base {
@@ -33,30 +28,22 @@
 
   body {
     color: var(--color-ink);
-    background: var(--color-surface);
+    background-color: #FFFFFF;
+    background-image:
+      linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-grid-line) 1px, transparent 1px);
+    background-size: 76px 76px;
     font-family: var(--font-sans);
-    font-size: 14px;
-    line-height: 1.6;
+    overflow-x: hidden;
   }
 
   button {
     cursor: pointer;
   }
 
-  strong {
-    font-weight: 600;
-  }
-
   :focus-visible {
-    outline: 2px solid var(--color-purple);
+    outline: 2px solid var(--color-brand-purple);
     outline-offset: 3px;
-  }
-
-  h1,
-  h2,
-  h3 {
-    line-height: 1.18;
-    letter-spacing: -0.035em;
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -1,24 +1,35 @@
 import type { Metadata } from 'next';
-import { Poppins } from 'next/font/google';
+import { Gochi_Hand, Poppins } from 'next/font/google';
 import type { ReactNode } from 'react';
 import './globals.css';
 
 const poppins = Poppins({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700', '800'],
   variable: '--font-poppins',
   display: 'swap',
 });
 
+const gochiHand = Gochi_Hand({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-marker',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
-  title: 'Leadogram | Ad Management Platform for Meta Ads and WhatsApp',
+  title: 'Leadogram — Manage ads, leads and WhatsApp Marketing in one place',
   description:
-    'Create and manage Facebook and Instagram ads, track leads, and handle WhatsApp conversations from one workspace. Built for business owners and agencies.',
+    'Leadogram is a unified ad management platform for business owners and agencies. Bring Meta ads, leads and WhatsApp marketing into one workspace.',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={poppins.variable} data-scroll-behavior="smooth">
+    <html
+      lang="en"
+      className={`${poppins.variable} ${gochiHand.variable}`}
+      data-scroll-behavior="smooth"
+    >
       <body>{children}</body>
     </html>
   );

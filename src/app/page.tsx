@@ -1,33 +1,34 @@
-import { FaqSection } from '@/components/FaqSection';
-import { FinalStageSection } from '@/components/FinalStageSection';
-import { Footer } from '@/components/Footer';
-import { Header } from '@/components/Header';
-import { HeroSection } from '@/components/HeroSection';
-import { IconSprite } from '@/components/IconSprite';
-import { IndustriesSection } from '@/components/IndustriesSection';
-import { LeadStorySection } from '@/components/LeadStorySection';
-import { MetaAdsShowcase } from '@/components/MetaAdsShowcase';
-import { RoadmapSection } from '@/components/RoadmapSection';
-import { WhatsAppShowcase } from '@/components/WhatsAppShowcase';
-import { WorkspacesSection } from '@/components/WorkspacesSection';
+'use client';
+
+import { useState } from 'react';
+import { RevealController } from '@/components/RevealController';
+import { HeroSection } from '@/components/sections/HeroSection';
+import { IndustriesSection } from '@/components/sections/IndustriesSection';
+import { Navbar } from '@/components/sections/Navbar';
+import { ProblemSection } from '@/components/sections/ProblemSection';
+import { SolutionSection } from '@/components/sections/SolutionSection';
+import { WaitlistSection } from '@/components/sections/WaitlistSection';
+import { WorkspacesSection } from '@/components/sections/WorkspacesSection';
+import { WaitlistModal } from '@/components/WaitlistModal';
 
 export default function Page() {
+  const [waitlistOpen, setWaitlistOpen] = useState(false);
+
+  const openWaitlist = () => setWaitlistOpen(true);
+
   return (
     <>
-      <IconSprite />
-      <Header />
+      <RevealController />
+      <Navbar onOpenWaitlist={openWaitlist} />
       <main>
-        <HeroSection />
-        <MetaAdsShowcase />
-        <WhatsAppShowcase />
-        <LeadStorySection />
+        <HeroSection onOpenWaitlist={openWaitlist} />
+        <ProblemSection />
+        <SolutionSection />
         <WorkspacesSection />
         <IndustriesSection />
-        <RoadmapSection />
-        <FaqSection />
-        <FinalStageSection />
+        <WaitlistSection onOpenWaitlist={openWaitlist} />
       </main>
-      <Footer />
+      <WaitlistModal open={waitlistOpen} onClose={() => setWaitlistOpen(false)} />
     </>
   );
 }
